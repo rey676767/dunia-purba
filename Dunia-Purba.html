@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunia Purba: 10 Penguasa Era Mesozoikum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================
+       CSS VARIABLES & RESET
+    ======================================== */
+    :root {
+      --bg-primary: #0F172A;
+      --bg-secondary: #1E293B;
+      --bg-card: #1A2540;
+      --bg-card-hover: #1E2D4A;
+      --accent: #F59E0B;
+      --accent-light: #FCD34D;
+      --accent-dim: rgba(245, 158, 11, 0.15);
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border: rgba(245, 158, 11, 0.2);
+      --border-dim: rgba(148, 163, 184, 0.1);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --shadow-hover: 0 8px 40px rgba(245, 158, 11, 0.2);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #F8F5EF;
+      --bg-secondary: #EDE8DF;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #FFF8EC;
+      --text-primary: #1A1714;
+      --text-secondary: #5C5448;
+      --text-muted: #8A7F72;
+      --border: rgba(245, 158, 11, 0.35);
+      --border-dim: rgba(0, 0, 0, 0.08);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 8px 40px rgba(245, 158, 11, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ========================================
+       SCROLLBAR
+    ======================================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ========================================
+       NAVBAR
+    ======================================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dim);
+      transition: background var(--transition);
+    }
+
+    [data-theme="light"] nav {
+      background: rgba(248, 245, 239, 0.88);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo span {
+      font-size: 1.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Dark/Light Toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: all var(--transition);
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      color: #0F172A;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ========================================
+       HERO SECTION
+    ======================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    /* Fossil pattern background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 30%);
+      pointer-events: none;
+    }
+
+    /* Animated fossil circles */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 158, 11, 0.1);
+      animation: pulse-orb 6s ease-in-out infinite;
+    }
+    .hero-orb:nth-child(1) { width: 300px; height: 300px; top: 10%; left: -80px; animation-delay: 0s; }
+    .hero-orb:nth-child(2) { width: 200px; height: 200px; bottom: 15%; right: -40px; animation-delay: 2s; }
+    .hero-orb:nth-child(3) { width: 140px; height: 140px; top: 60%; left: 10%; animation-delay: 4s; }
+
+    @keyframes pulse-orb {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.08); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      max-width: 820px;
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .hero-title .highlight {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+    }
+
+    .btn-primary {
+      padding: 13px 28px;
+      border-radius: 50px;
+      background: var(--accent);
+      color: #0F172A;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.5);
+      background: var(--accent-light);
+    }
+
+    .btn-secondary {
+      padding: 13px 28px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: transparent;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-dim);
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ========================================
+       RANDOM FACT SECTION
+    ======================================== */
+    .fact-section {
+      padding: 24px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-dim);
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .fact-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .fact-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .fact-text {
+      flex: 1;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      min-width: 200px;
+    }
+
+    #btnFakta {
+      padding: 10px 22px;
+      border-radius: 50px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    #btnFakta:hover {
+      background: var(--accent);
+      color: #0F172A;
+      transform: scale(1.04);
+    }
+
+    /* ========================================
+       TIMELINE SECTION
+    ======================================== */
+    .section {
+      padding: 80px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Timeline - Geological Strata Style */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-dim);
+      box-shadow: var(--shadow);
+    }
+
+    .era-block {
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition);
+    }
+
+    .era-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+
+    .era-trias { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+    .era-trias::before { background: linear-gradient(90deg, #8B5CF6, #6D28D9); }
+
+    .era-jura { background: linear-gradient(135deg, #0d2137 0%, #0f2a3f 100%); }
+    .era-jura::before { background: linear-gradient(90deg, #10B981, #059669); }
+
+    .era-kapur { background: linear-gradient(135deg, #1f1708 0%, #261e0a 100%); }
+    .era-kapur::before { background: linear-gradient(90deg, #F59E0B, #D97706); }
+
+    .era-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+    .era-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .era-trias .era-name { color: #A78BFA; }
+    .era-jura .era-name { color: #34D399; }
+    .era-kapur .era-name { color: #F59E0B; }
+
+    .era-period {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      opacity: 0.65;
+    }
+
+    .era-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .era-creatures {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .era-tag {
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.07);
+    }
+
+    /* ========================================
+       FILTER & SEARCH
+    ======================================== */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border-dim);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0F172A;
+      border-color: var(--accent);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap::before {
+      content: '🔍';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      opacity: 0.5;
+    }
+
+    #searchInput {
+      padding: 10px 16px 10px 38px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border-dim);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      width: 220px;
+      transition: all var(--transition);
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    }
+
+    #searchInput::placeholder { color: var(--text-muted); }
+
+    /* ========================================
+       DINO GRID
+    ======================================== */
+    .dino-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    /* Fade-in animation on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dino card */
+    .dino-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-dim);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dino-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: var(--border);
+      box-shadow: var(--shadow-hover);
+      background: var(--bg-card-hover);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+      background: #0a1322;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: brightness(0.85) saturate(1.1);
+    }
+
+    .dino-card:hover .card-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    /* Gradient overlay on image */
+    .card-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.7) 0%, transparent 60%);
+    }
+
+    /* Habitat badge on image */
+    .habitat-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      backdrop-filter: blur(6px);
+    }
+
+    .badge-darat  { background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(16,185,129,0.5); color: #6EE7B7; }
+    .badge-terbang { background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(139,92,246,0.5); color: #C4B5FD; }
+    .badge-air    { background: rgba(59, 130, 246, 0.25); border: 1px solid rgba(59,130,246,0.5); color: #93C5FD; }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-primary);
+    }
+
+    .card-period-tag {
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-icon { font-size: 0.85rem; }
+
+    .card-fact {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+      margin-top: auto;
+    }
+
+    .card-cta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+      transition: gap var(--transition);
+    }
+
+    .dino-card:hover .card-cta { gap: 10px; }
+
+    /* No results */
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .no-results.show { display: block; }
+
+    /* ========================================
+       MODAL
+    ======================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.92) translateY(20px);
+      transition: transform var(--transition);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .modal-overlay.open .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-img-wrap {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      border-radius: var(--radius) var(--radius) var(--radius) 0 0;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+
+    .modal-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,41,59,0.9) 0%, transparent 50%);
+    }
+
+    .modal-img-title {
+      position: absolute;
+      bottom: 20px;
+      left: 28px;
+      right: 60px;
+      z-index: 2;
+    }
+
+    .modal-img-title h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: all var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: #0F172A;
+      transform: scale(1.1);
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .modal-badge {
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .modal-badge.habitat { background: var(--accent-dim); border: 1px solid var(--border); color: var(--accent); }
+    .modal-badge.period  { background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3); color: #C4B5FD; }
+    .modal-badge.diet    { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); color: #6EE7B7; }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .modal-stat {
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      border: 1px solid var(--border-dim);
+    }
+
+    .modal-stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-stat-value {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .modal-fact-box {
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .modal-fact-box strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .modal-fact-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border-dim);
+      background: var(--bg-secondary);
+    }
+
+    .footer-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .footer-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .footer-credit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-credit strong {
+      color: var(--text-secondary);
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .era-block { padding: 28px 20px; }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      #searchInput { width: 100%; }
+      .search-wrap { width: 100%; }
+
+      .dino-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-stats { grid-template-columns: 1fr 1fr; }
+
+      .hero-stats { gap: 24px; }
+
+      .fact-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2rem; letter-spacing: -0.5px; }
+      .modal-stats { grid-template-columns: 1fr; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav role="navigation" aria-label="Navigasi utama">
+    <div class="nav-logo">
+      <span>🦖</span> Dunia Purba
+    </div>
+    <ul class="nav-links">
+      <li><a href="#timeline">Era</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#fakta">Fakta</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+      <span id="themeIcon">☀️</span>
+      <span id="themeLabel">Light</span>
+    </button>
+    <button class="hamburger" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" role="banner">
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+
+    <p class="hero-eyebrow">🌍 Era Mesozoikum · 252–66 Juta Tahun Lalu</p>
+    <h1 class="hero-title">
+      <span class="highlight">Dunia Purba:</span><br>
+      10 Penguasa Era Mesozoikum
+    </h1>
+    <p class="hero-desc">
+      Jelajahi makhluk-makhluk luar biasa yang pernah mendominasi Bumi selama lebih dari 180 juta tahun. Dari predator darat terganas hingga raksasa lautan.
+    </p>
+    <div class="hero-actions">
+      <a href="#galeri" class="btn-primary">🦕 Lihat Galeri</a>
+      <a href="#timeline" class="btn-secondary">📅 Pelajari Era</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">10</span>
+        <span class="stat-label">Spesies</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Era</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">186M</span>
+        <span class="stat-label">Tahun Dominasi</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== RANDOM FACT BANNER ========== -->
+  <section class="fact-section" id="fakta" aria-label="Fakta acak dinosaurus">
+    <div class="fact-inner">
+      <span class="fact-label">⚡ Fakta</span>
+      <p class="fact-text" id="factText">Klik tombol untuk menampilkan fakta menarik tentang dinosaurus!</p>
+      <button id="btnFakta">🎲 Fakta Random</button>
+    </div>
+  </section>
+
+  <!-- ========== TIMELINE ========== -->
+  <section id="timeline" aria-labelledby="timeline-heading">
+    <div class="section">
+      <div class="section-header fade-in">
+        <span class="section-eyebrow">Geologi</span>
+        <h2 class="section-title" id="timeline-heading">Timeline Era Mesozoikum</h2>
+        <p class="section-subtitle">Tiga periode besar yang membentuk sejarah kehidupan prasejarah di Bumi</p>
+      </div>
+      <div class="timeline fade-in">
+        <div class="era-block era-trias">
+          <span class="era-icon">🌋</span>
+          <h3 class="era-name">Trias</h3>
+          <p class="era-period">252 – 201 Juta Tahun Lalu</p>
+          <p class="era-desc">Era kebangkitan. Dinosaurus pertama muncul setelah kepunahan massal Permian. Iklim panas dan kering, satu daratan bernama Pangaea belum terpecah.</p>
+          <div class="era-creatures">
+            <span class="era-tag">Eoraptor</span>
+            <span class="era-tag">Coelophysis</span>
+            <span class="era-tag">Plateosaurus</span>
+          </div>
+        </div>
+        <div class="era-block era-jura">
+          <span class="era-icon">🌿</span>
+          <h3 class="era-name">Jura</h3>
+          <p class="era-period">201 – 145 Juta Tahun Lalu</p>
+          <p class="era-desc">Era kejayaan dinosaurus raksasa. Pangaea mulai terpisah, iklim lebih lembap. Tumbuhan pakis dan cycad membentang luas. Dinosaurus herbivora berukuran kolosal.</p>
+          <div class="era-creatures">
+            <span class="era-tag">Brachiosaurus</span>
+            <span class="era-tag">Stegosaurus</span>
+            <span class="era-tag">Pterodactyl</span>
+            <span class="era-tag">Plesiosaurus</span>
+          </div>
+        </div>
+        <div class="era-block era-kapur">
+          <span class="era-icon">☄️</span>
+          <h3 class="era-name">Kapur</h3>
+          <p class="era-period">145 – 66 Juta Tahun Lalu</p>
+          <p class="era-desc">Era terakhir dinosaurus. Tumbuhan berbunga pertama kali muncul. Berakhir dengan tabrakan meteorit Chicxulub yang memusnahkan 75% spesies di Bumi.</p>
+          <div class="era-creatures">
+            <span class="era-tag">T-Rex</span>
+            <span class="era-tag">Triceratops</span>
+            <span class="era-tag">Velociraptor</span>
+            <span class="era-tag">Mosasaurus</span>
+            <span class="era-tag">Spinosaurus</span>
+            <span class="era-tag">Ankylosaurus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY ========== -->
+  <section id="galeri" aria-labelledby="galeri-heading">
+    <div class="section" style="padding-top: 0;">
+      <div class="section-header fade-in">
+        <span class="section-eyebrow">Koleksi</span>
+        <h2 class="section-title" id="galeri-heading">Galeri 10 Penguasa</h2>
+        <p class="section-subtitle">Klik kartu untuk melihat informasi lengkap. Filter berdasarkan habitat atau cari nama dinosaurus.</p>
+      </div>
+
+      <!-- Controls: Filter & Search -->
+      <div class="controls fade-in">
+        <div class="filter-group" role="group" aria-label="Filter habitat">
+          <button class="filter-btn active" data-filter="semua">Semua</button>
+          <button class="filter-btn" data-filter="darat">🦕 Darat</button>
+          <button class="filter-btn" data-filter="terbang">🦅 Terbang</button>
+          <button class="filter-btn" data-filter="air">🌊 Air</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Cari dinosaurus..." aria-label="Cari dinosaurus" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Dino Grid -->
+      <div class="dino-grid" id="dinoGrid" role="list" aria-label="Galeri dinosaurus">
+        <!-- Cards injected by JS -->
+      </div>
+      <p class="no-results" id="noResults" role="status">🦴 Tidak ada dinosaurus ditemukan. Coba kata kunci lain.</p>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer role="contentinfo">
+    <p class="footer-logo">🦖 Dunia Purba</p>
+    <p class="footer-desc">Website Edukasi Interaktif · Era Mesozoikum</p>
+    <p class="footer-credit">Dibuat oleh <strong>Muhammad Reyfan Alvaro</strong> — <strong>Kelas 8.4</strong></p>
+    <p style="font-size:0.75rem; color: var(--text-muted); margin-top:12px;">
+      Tugas Informatika · Data bersifat edukatif
+    </p>
+  </footer>
+
+  <!-- ========== MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" loading="lazy" />
+        <button class="modal-close" id="modalClose" aria-label="Tutup modal">✕</button>
+        <div class="modal-img-title">
+          <h2 id="modalTitle"></h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-badges" id="modalBadges"></div>
+        <div class="modal-stats" id="modalStats"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-fact-box">
+          <strong>💡 Fakta Unik</strong>
+          <p id="modalFact"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    'use strict';
+
+    // =====================================================
+    // DATA: Array 10 Dinosaurus
+    // =====================================================
+    const dinosaurs = [
+      {
+        id: 1,
+        nama: 'Tyrannosaurus Rex',
+        alias: 'T-Rex',
+        habitat: 'Darat',
+        diet: 'Karnivora',
+        periode: 'Kapur Akhir',
+        panjang: '12–13 meter',
+        berat: '8–14 ton',
+        fakta: 'Meski tangannya sangat kecil, T-Rex memiliki kekuatan gigitan terkuat dari semua hewan darat yang pernah ada — sekitar 35.000–57.000 Newton.',
+        deskripsi: 'Tyrannosaurus Rex adalah salah satu predator darat terbesar yang pernah hidup di Bumi. Hidup di Amerika Utara sekitar 68–66 juta tahun lalu, T-Rex memiliki rahang sepanjang 1,2 meter dengan lebih dari 50 gigi yang terus tumbuh menggantikan gigi yang patah. Meski gerakannya tidak secepat yang digambarkan film, T-Rex adalah pemburu yang sangat efisien dengan penciuman tajam dan penglihatan binokular yang presisi.',
+        img: 'https://unsplash.com/id/foto/ilustrasi-dinosaurus-coklat-hYKG311mff8'
+      },
+      {
+        id: 2,
+        nama: 'Triceratops',
+        alias: 'Triceratops',
+        habitat: 'Darat',
+        diet: 'Herbivora',
+        periode: 'Kapur Akhir',
+        panjang: '8–9 meter',
+        berat: '6–12 ton',
+        fakta: 'Tengkorak Triceratops bisa mencapai sepertiga dari total panjang tubuhnya — salah satu tengkorak terbesar dari semua hewan darat yang diketahui.',
+        deskripsi: 'Triceratops adalah herbivora bertanduk tiga yang ikonik dari akhir era Kapur. Hewan ini hidup berdampingan dengan T-Rex dan kemungkinan sering berhadapan dengannya. Tiga tanduknya — dua di atas mata dan satu di hidung — serta collar (frill) tulang di kepalanya digunakan untuk pertahanan dan mungkin juga sinyal sosial antar sesama. Paruhnya yang kuat mampu memotong tumbuhan keras seperti pakis dan tanaman berduri.',
+        img: 'https://unsplash.com/id/foto/dinosaurus-coklat-di-pasir-coklat--cMe-jWSUuc'
+      },
+      {
+        id: 3,
+        nama: 'Velociraptor',
+        alias: 'Velociraptor',
+        habitat: 'Darat',
+        diet: 'Karnivora',
+        periode: 'Kapur Akhir',
+        panjang: '1,8–2 meter',
+        berat: '15–25 kg',
+        fakta: 'Velociraptor asli seukuran ayam kalkun dan kemungkinan besar berbulu. Raptor besar dalam film Jurassic Park sebenarnya lebih mendekati Deinonychus atau Utahraptor.',
+        deskripsi: 'Velociraptor adalah dinosaurus pemangsa kecil namun sangat cerdas dan agresif. Ditemukan di Asia (Mongolia dan China), Velociraptor memiliki cakar sabit yang khas di kaki belakangnya — digunakan untuk menjepit mangsa, bukan mengiris. Temuan fosil menunjukkan bahwa hewan ini mungkin berburu secara soliter, bukan berkelompok seperti di film. Hubungan evolusionernya dengan burung modern sangat dekat.',
+        img: 'https://unsplash.com/id/foto/ilustrasi-rinci-dari-kepala-dinosaurus-4EU2Zlh8F08'
+      },
+      {
+        id: 4,
+        nama: 'Brachiosaurus',
+        alias: 'Brachiosaurus',
+        habitat: 'Darat',
+        diet: 'Herbivora',
+        periode: 'Jura Akhir',
+        panjang: '20–26 meter',
+        berat: '28–58 ton',
+        fakta: 'Brachiosaurus memerlukan sekitar 400 kg daun dan tumbuhan per hari untuk memenuhi kebutuhan energinya yang luar biasa besar.',
+        deskripsi: 'Brachiosaurus adalah salah satu dinosaurus terbesar yang pernah hidup, dengan kaki depan lebih panjang dari kaki belakangnya — inilah asal nama "Brachio" (lengan). Lehernya yang panjang memungkinkannya menjangkau daun di puncak pohon yang tidak bisa dicapai dinosaurus lain. Hidup di dataran Afrika dan Amerika Utara pada era Jura, hewan ini kemungkinan bergerak dalam kelompok besar dan membutuhkan wilayah jelajah yang sangat luas.',
+        img: 'https://unsplash.com/id/foto/patung-dinosaurus-di-tengah-hutan-p8B5uJtHNsI'
+      },
+      {
+        id: 5,
+        nama: 'Stegosaurus',
+        alias: 'Stegosaurus',
+        habitat: 'Darat',
+        diet: 'Herbivora',
+        periode: 'Jura Akhir',
+        panjang: '9 meter',
+        berat: '5–7 ton',
+        fakta: 'Meski bertubuh sebesar gajah, otak Stegosaurus hanya seukuran bola tenis — sekitar 80 gram. Ini menjadikannya salah satu dinosaurus dengan rasio otak terhadap tubuh paling kecil.',
+        deskripsi: 'Stegosaurus adalah dinosaurus herbivora ikonik dengan dua baris pelat tulang besar di punggungnya dan empat duri (thagomizer) di ekornya. Pelat tersebut kemungkinan berfungsi untuk regulasi suhu tubuh atau tampilan visual, bukan pertahanan. Ekor berduri adalah senjata defensifnya yang efektif melawan predator. Stegosaurus ditemukan di Amerika Utara dan Eropa, hidup berdampingan dengan dinosaurus sauropoda raksasa.',
+        img: 'https://unsplash.com/id/foto/patung-dinosaurus-hijau-dan-coklat-fwULOOEWHto'
+      },
+      {
+        id: 6,
+        nama: 'Pterodactyl',
+        alias: 'Pterodactylus',
+        habitat: 'Terbang',
+        diet: 'Karnivora',
+        periode: 'Jura Akhir',
+        panjang: 'Lebar sayap: 1,5 meter',
+        berat: '1–5 kg',
+        fakta: 'Pterodactyl bukanlah dinosaurus! Ia adalah reptil terbang (pterosaurus) yang berevolusi secara paralel dengan dinosaurus dari nenek moyang archosaur yang sama.',
+        deskripsi: 'Pterodactylus atau Pterodactyl adalah salah satu reptil terbang paling awal dan terkenal. Berbeda dari dinosaurus, Pterodactylus memiliki sayap dari membran kulit yang terbentang dari jari keempat yang memanjang hingga tubuhnya. Ia memiliki jambul di kepala, kemungkinan untuk menarik pasangan. Fossils menunjukkan Pterodactylus adalah pemburu ikan dan invertebrata kecil di sepanjang tepi danau dan laut dangkal.',
+        img: 'https://unsplash.com/id/foto/patung-dinosaurus-dengan-pohon-palem-dan-langit-biru-jernih-UdyyTpg2a2I'
+      },
+      {
+        id: 7,
+        nama: 'Mosasaurus',
+        alias: 'Mosasaurus',
+        habitat: 'Air',
+        diet: 'Karnivora',
+        periode: 'Kapur Akhir',
+        panjang: '14–17 meter',
+        berat: '5–15 ton',
+        fakta: 'Mosasaurus bukanlah dinosaurus, melainkan reptil laut yang berkerabat lebih dekat dengan komodo dan ular masa kini. Mereka bernapas dengan paru-paru dan harus sesekali naik ke permukaan.',
+        deskripsi: 'Mosasaurus adalah apex predator lautan di era Kapur Akhir — setara dengan orca modern, namun jauh lebih besar. Dengan tubuh seperti ular, empat sirip, dan ekor kuat, Mosasaurus adalah perenang yang sangat efisien. Rahangnya memiliki dua baris gigi — satu di tulang rahang dan satu di langit-langit mulut — yang membuatnya tidak mungkin mangsa bisa lolos. Ia memangsa ikan besar, hiu, dan bahkan pterosaurus yang tidak waspada.',
+        img: 'https://unsplash.com/id/foto/buaya-mainan-sedang-berbaring-di-permukaan-putih-V1zDQl9b_mc'
+      },
+      {
+        id: 8,
+        nama: 'Spinosaurus',
+        alias: 'Spinosaurus',
+        habitat: 'Darat/Air',
+        diet: 'Karnivora',
+        periode: 'Kapur Akhir',
+        panjang: '14–18 meter',
+        berat: '7–20 ton',
+        fakta: 'Spinosaurus adalah dinosaurus karnivora terpanjang yang diketahui — bahkan melebihi T-Rex — dan satu-satunya yang beradaptasi sebagai semi-akuatik, dengan kaki belakang pendek dan hidung yang mirip buaya.',
+        deskripsi: 'Spinosaurus adalah dinosaurus terbesar yang pernah memangsa makhluk lain. Layar tulangnya yang tinggi di punggung — bisa mencapai 1,65 meter — kemungkinan digunakan untuk tampilan atau regulasi suhu. Analisis isotop tulangnya menunjukkan Spinosaurus menghabiskan banyak waktu di air, menangkap ikan besar dengan cakar panjangnya. Fosilnya pertama kali ditemukan di Mesir dan Maroko.',
+        img: 'https://unsplash.com/id/foto/ilustrasi-dinosaurus-coklat-dan-hitam-cwMpQf6mMkw'
+      },
+      {
+        id: 9,
+        nama: 'Ankylosaurus',
+        alias: 'Ankylosaurus',
+        habitat: 'Darat',
+        diet: 'Herbivora',
+        periode: 'Kapur Akhir',
+        panjang: '6–8 meter',
+        berat: '4–8 ton',
+        fakta: 'Ankylosaurus adalah dinosaurus yang hidup paling dekat dengan akhir era dinosaurus — hanya sekitar 1 juta tahun sebelum meteorit Chicxulub jatuh. Gada ekornya bisa mematahkan tulang T-Rex.',
+        deskripsi: 'Ankylosaurus adalah "tank hidup" era Kapur. Seluruh punggungnya dilindungi oleh lempeng tulang (osteoderms) yang menyatu, bahkan kelopak matanya pun dilapisi tulang. Senjata utamanya adalah gada besar di ujung ekornya yang bisa diayunkan dengan kekuatan luar biasa. Meski herbivora, Ankylosaurus hampir tidak bisa dibunuh dari atas — predator harus membalikkannya untuk mencapai perut yang lebih lunak.',
+        img: 'https://commons.wikimedia.org/wiki/File:Ankylosaurus_Dinopark_Denkendorf.jpg'
+      },
+      {
+        id: 10,
+        nama: 'Plesiosaurus',
+        alias: 'Plesiosaurus',
+        habitat: 'Air',
+        diet: 'Karnivora',
+        periode: 'Jura Akhir',
+        panjang: '3–5 meter',
+        berat: '200–450 kg',
+        fakta: 'Legenda monster Danau Loch Ness di Skotlandia kemungkinan terinspirasi dari bentuk Plesiosaurus, meski secara ilmiah dinosaurus ini telah punah 65 juta tahun lalu.',
+        deskripsi: 'Plesiosaurus adalah reptil laut dari era Jura yang memiliki leher panjang khas, tubuh bulat, dan empat sirip yang bekerja seperti dayung. Berbeda dari ikan, Plesiosaurus bernapas dengan paru-paru sehingga harus sering naik ke permukaan. Ia memangsa ikan dan cephalopoda (seperti belemnit) dengan menyambar menggunakan leher panjangnya. Plesiosaurus adalah salah satu reptil laut pertama yang dideskripsikan secara ilmiah pada abad ke-19.',
+        img: 'https://commons.wikimedia.org/wiki/File:Plesiosaurus_BW.jpg'
+      }
+    ];
+
+    // =====================================================
+    // STATE
+    // =====================================================
+    let currentFilter = 'semua';
+    let currentSearch = '';
+
+    // =====================================================
+    // HELPER: get badge class for habitat
+    // =====================================================
+    function getBadgeClass(habitat) {
+      const h = habitat.toLowerCase();
+      if (h.includes('terbang')) return 'badge-terbang';
+      if (h.includes('air'))     return 'badge-air';
+      return 'badge-darat';
+    }
+
+    // =====================================================
+    // RENDER: Build card HTML
+    // =====================================================
+    function buildCard(dino) {
+      const badgeClass = getBadgeClass(dino.habitat);
+      const img = `https://source.unsplash.com/500x350/?${encodeURIComponent(dino.alias.toLowerCase())}`;
+
+      return `
+        <article class="dino-card fade-in" role="listitem" tabindex="0"
+          data-id="${dino.id}" data-habitat="${dino.habitat.toLowerCase()}"
+          aria-label="Kartu ${dino.nama}, klik untuk detail">
+          <div class="card-img-wrap">
+            <img
+              src="${img}"
+              alt="Ilustrasi ${dino.nama} di habitat aslinya"
+              loading="lazy"
+              onerror="this.src='https://source.unsplash.com/500x350/?dinosaur,prehistoric'"
+            />
+            <span class="habitat-badge ${badgeClass}">${dino.habitat}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <h3 class="card-name">${dino.nama}</h3>
+              <span class="card-period-tag">${dino.periode}</span>
+            </div>
+            <div class="card-meta">
+              <span class="meta-item"><span class="meta-icon">🍽️</span>${dino.diet}</span>
+              <span class="meta-item"><span class="meta-icon">📏</span>${dino.panjang}</span>
+            </div>
+            <p class="card-fact">${dino.fakta}</p>
+            <span class="card-cta">Lihat detail <span>→</span></span>
+          </div>
+        </article>`;
+    }
+
+    // =====================================================
+    // RENDER: Populate grid with optional filter/search
+    // =====================================================
+    function renderGrid() {
+      const grid    = document.getElementById('dinoGrid');
+      const noRes   = document.getElementById('noResults');
+      const search  = currentSearch.toLowerCase();
+      const filter  = currentFilter;
+
+      const filtered = dinosaurs.filter(d => {
+        const habitatMatch = filter === 'semua' ||
+          d.habitat.toLowerCase().includes(filter.replace('darat/air', 'darat'));
+        const searchMatch = !search ||
+          d.nama.toLowerCase().includes(search) ||
+          d.alias.toLowerCase().includes(search);
+        return habitatMatch && searchMatch;
+      });
+
+      grid.innerHTML = filtered.map(buildCard).join('');
+
+      // Show/hide no results
+      noRes.classList.toggle('show', filtered.length === 0);
+
+      // Re-observe new cards for scroll fade-in
+      observeFadeEls();
+
+      // Attach click & keyboard handlers to cards
+      grid.querySelectorAll('.dino-card').forEach(card => {
+        card.addEventListener('click', () => openModal(parseInt(card.dataset.id)));
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(parseInt(card.dataset.id));
+          }
+        });
+      });
+    }
+
+    // =====================================================
+    // FILTER: Button clicks
+    // =====================================================
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    // =====================================================
+    // SEARCH: Input handler with debounce
+    // =====================================================
+    let searchTimer;
+    document.getElementById('searchInput').addEventListener('input', e => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        currentSearch = e.target.value.trim();
+        renderGrid();
+      }, 220);
+    });
+
+    // =====================================================
+    // MODAL: Open with dino data
+    // =====================================================
+    function openModal(id) {
+      const dino   = dinosaurs.find(d => d.id === id);
+      if (!dino) return;
+
+      const overlay = document.getElementById('modalOverlay');
+      const img     = document.getElementById('modalImg');
+
+      // Populate modal content
+      img.src = `https://source.unsplash.com/500x350/?${encodeURIComponent(dino.alias.toLowerCase())}`;
+      img.alt = `Ilustrasi ${dino.nama}`;
+
+      document.getElementById('modalTitle').textContent = dino.nama;
+      document.getElementById('modalDesc').textContent  = dino.deskripsi;
+      document.getElementById('modalFact').textContent  = dino.fakta;
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="modal-badge habitat">🌍 ${dino.habitat}</span>
+        <span class="modal-badge period">📅 ${dino.periode}</span>
+        <span class="modal-badge diet">🍽️ ${dino.diet}</span>
+      `;
+
+      document.getElementById('modalStats').innerHTML = `
+        <div class="modal-stat">
+          <p class="modal-stat-label">Panjang / Ukuran</p>
+          <p class="modal-stat-value">${dino.panjang}</p>
+        </div>
+        <div class="modal-stat">
+          <p class="modal-stat-label">Berat</p>
+          <p class="modal-stat-value">${dino.berat}</p>
+        </div>
+        <div class="modal-stat">
+          <p class="modal-stat-label">Habitat</p>
+          <p class="modal-stat-value">${dino.habitat}</p>
+        </div>
+        <div class="modal-stat">
+          <p class="modal-stat-label">Periode</p>
+          <p class="modal-stat-value">${dino.periode}</p>
+        </div>
+      `;
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      // Set aria
+      overlay.setAttribute('aria-hidden', 'false');
+      document.getElementById('modalClose').focus();
+    }
+
+    // =====================================================
+    // MODAL: Close
+    // =====================================================
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // =====================================================
+    // RANDOM FACT: Button
+    // =====================================================
+    const allFakta = dinosaurs.map(d => `[${d.nama}] ${d.fakta}`);
+    let lastFactIdx = -1;
+
+    document.getElementById('btnFakta').addEventListener('click', () => {
+      let idx;
+      do { idx = Math.floor(Math.random() * allFakta.length); }
+      while (idx === lastFactIdx && allFakta.length > 1);
+      lastFactIdx = idx;
+
+      const factEl  = document.getElementById('factText');
+      factEl.style.opacity = '0';
+      factEl.style.transform = 'translateY(6px)';
+      setTimeout(() => {
+        factEl.textContent = allFakta[idx];
+        factEl.style.transition = 'opacity 0.3s, transform 0.3s';
+        factEl.style.opacity = '1';
+        factEl.style.transform = 'translateY(0)';
+      }, 200);
+    });
+
+    // =====================================================
+    // DARK/LIGHT TOGGLE
+    // =====================================================
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon   = document.getElementById('themeIcon');
+    const themeLabel  = document.getElementById('themeLabel');
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next    = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeIcon.textContent  = next === 'dark' ? '☀️' : '🌙';
+      themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    // =====================================================
+    // SCROLL FADE-IN: IntersectionObserver
+    // =====================================================
+    function observeFadeEls() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // =====================================================
+    // INIT
+    // =====================================================
+    renderGrid();
+    observeFadeEls();
+
+    // Stagger card animations slightly
+    document.querySelectorAll('.dino-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 60}ms`;
+    });
+  </script>
+
+</body>
+</html>      
